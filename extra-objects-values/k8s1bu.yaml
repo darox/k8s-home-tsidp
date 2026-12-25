@@ -1,0 +1,8 @@
+# tsidp (Tailscale OIDC IdP) for k8s1bu. Reuses the tailscale-operator OAuth
+# client; the tailnet policy must own tag:tsidp and grant it admin access.
+# Issuer once registered: https://idp.tailf7069.ts.net
+image: ghcr.io/tailscale/tsidp:v0.0.23
+hostname: idp
+advertiseTags: tag:tsidp
+storageClassName: csi-rbd-sc
+storageSize: 1Gi

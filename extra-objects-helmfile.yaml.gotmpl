@@ -1,0 +1,14 @@
+environments:
+  k8s1bu:
+    values:
+      - extra-objects-values/k8s1bu.yaml
+      - tsidpAuthKey: ref+sops://secrets.yaml?format=yaml#/tsidpAuthKey
+
+---
+releases:
+  - name: tsidp
+    chart: ./extra-objects
+    namespace: tsidp
+    version: v1.0.0
+    values:
+      - {{ .Environment.Values | toYaml | nindent 8 }}
