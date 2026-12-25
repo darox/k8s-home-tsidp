@@ -49,6 +49,7 @@ spec:
               memory: {{ .Values.resources.limits.memory }}
           securityContext:
             allowPrivilegeEscalation: false
+            runAsNonRoot: true
             readOnlyRootFilesystem: false
             capabilities:
               drop:
