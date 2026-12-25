@@ -12,6 +12,17 @@ spec:
   ingress:
     - {}
   egress:
+    - toEndpoints:
+        - matchLabels:
+            any:io.kubernetes.pod.namespace: kube-system
+            any:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "*"
     - toEntities:
         - world
       toPorts:
